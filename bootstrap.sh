@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 
+set -euo pipefail
+
 sudo apt-get update && DEBIAN_FRONTEND=noninteractive sudo apt-get install -y \
             make \
             gcc \
@@ -17,16 +19,12 @@ sudo apt-get update && DEBIAN_FRONTEND=noninteractive sudo apt-get install -y \
             dh-autoreconf \
             dpkg-dev \
             procps \
-            git \
             cmake \
-            clang \
             libclang-dev \
             libelf-dev \
             llvm-dev \
             flex \
             bison \
-            cmake \
-            python \
             libpcap-dev \
             python3 \
             python3-dev \
@@ -46,11 +44,10 @@ sudo sysctl -w net.ipv4.tcp_wmem="134217728 134217728 134217728"
 sudo sysctl -w net.ipv4.tcp_mem="134217728 134217728 134217728"
 sudo sysctl -w net.ipv4.udp_mem="134217728 134217728 134217728"
 sudo sysctl -w net.ipv4.udp_rmem_min=134217728
-sudo sysctl -w net.ipv4.udp_wmem_min="134217728 134217728 134217728"
+sudo sysctl -w net.ipv4.udp_wmem_min=134217728
 
 # Update pahole
-wget http://archive.ubuntu.com/ubuntu/pool/universe/d/dwarves-dfsg/dwarves_1.17-1_amd64.deb
-DEBIAN_FRONTEND=noninteractive sudo apt-get install ./dwarves_1.17-1_amd64.deb
+DEBIAN_FRONTEND=noninteractive sudo apt-get install -y dwarves
 
 # Install docker
 DEBIAN_FRONTEND=noninteractive sudo apt-get install -y ca-certificates curl gnupg lsb-release
@@ -61,5 +58,5 @@ echo \
   $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
 sudo apt-get update
 DEBIAN_FRONTEND=noninteractive sudo apt-get install -y docker-ce docker-ce-cli containerd.io docker-compose-plugin
-sudo groupadd docker
-sudo usermod -aG docker $USER
+sudo groupadd -f docker
+sudo usermod -aG docker "$USER"

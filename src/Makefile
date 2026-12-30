@@ -19,6 +19,9 @@ ifeq ($(ARCH), x86_64)
 else ifeq ($(ARCH), arm64)
     ARCH_INCLUDE = -I/usr/include/aarch64-linux-gnu
     CLANG_ARGS =
+else ifeq ($(ARCH), aarch64)
+    ARCH_INCLUDE = -I/usr/include/aarch64-linux-gnu
+    CLANG_ARGS =
 else
     $(error Unsupported architecture: $(ARCH))
 endif
@@ -30,6 +33,7 @@ clean:
 
 goebpf:
 	git clone https://github.com/dropbox/goebpf.git
+	git -C goebpf checkout 0b6322a
 
 docker: Dockerfile
 	docker build --progress=plain -t "xdp-skeleton-build:latest" .

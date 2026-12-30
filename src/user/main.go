@@ -56,7 +56,7 @@ func AttachXdp(x goebpf.Program, devMap goebpf.Map, iList []string) error {
 		if err := devMap.Upsert(ifIndex, ifIndex); err != nil {
 			return err
 		}
-		fmt.Printf("XDP code attached to %s. To turn it off, use `ip -f link set dev %s xdp off`\n", intf)
+		fmt.Printf("XDP code attached to %s. To turn it off, use `ip link set dev %s xdp off`\n", intf, intf)
 	}
 	return nil
 }

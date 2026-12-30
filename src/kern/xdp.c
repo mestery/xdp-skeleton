@@ -78,7 +78,6 @@ int xdp_skeleton(struct xdp_md *ctx)
     __u32 action = XDP_PASS;
     void *data_end = (void *)(long)ctx->data_end;
     void *data = (void *)(long)ctx->data;
-    size_t data_len = ctx->data_end - ctx->data;
     struct ethhdr *eth_header;
     struct iphdr *ip_header;
     struct hdr_cursor nh = {};
@@ -102,7 +101,7 @@ int xdp_skeleton(struct xdp_md *ctx)
     }
 
     /* Example of tail-calling into another XDP program */
-    __u32 tckey = bpf_get_smp_processor_id();;
+    __u32 tckey = bpf_get_smp_processor_id();
     struct tail_call_cache *tailcall;
 
     tailcall = bpf_map_lookup_elem(&tail_call, &tckey);
@@ -130,10 +129,9 @@ int xdp_skeleton_1(struct xdp_md *ctx)
 {
     __u32 action = XDP_PASS;
     struct tail_call_cache *tailcall;
-    __u32 tckey = bpf_get_smp_processor_id();;
+    __u32 tckey = bpf_get_smp_processor_id();
     void *data_end = (void *)(long)ctx->data_end;
     void *data = (void *)(long)ctx->data;
-    size_t data_len = ctx->data_end - ctx->data;
     struct ethhdr *eth_header;
     struct iphdr *ip_header;
     struct hdr_cursor nh = {};
