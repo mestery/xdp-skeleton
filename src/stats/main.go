@@ -63,10 +63,9 @@ func ReadStatBuf(buf *bytes.Buffer, datarec *DataRec) (err error) {
 }
 
 func main() {
-	var xdpMapFile, xdpMap string
+	var xdpMapFile string
 
 	flag.StringVar(&xdpMapFile, "file", "", "xdp map to open")
-	flag.StringVar(&xdpMap, "m", "", "map name to dump, for example stats_map")
 	flag.Parse()
 
 	if xdpMapFile == "" {

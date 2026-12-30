@@ -1,4 +1,4 @@
-FROM debian:13
+FROM debian:trixie-20261218
 
 # Update and install basic dependencies
 RUN apt-get -y update && \
@@ -6,7 +6,7 @@ RUN apt-get -y update && \
     tzdata clang libclang-dev llvm-dev libelf-dev git golang gcc flex bison cmake python3 libpcap-dev linux-libc-dev
 
 # Install architecture-specific packages
-RUN ARCH=$(uname -m) && \
+RUN export DEBIAN_FRONTEND="noninteractive" && ARCH=$(uname -m) && \
     if [ "$ARCH" = "x86_64" ]; then \
         apt-get install -y gcc-multilib g++-multilib libc6-dev-i386 linux-headers-amd64; \
     elif [ "$ARCH" = "aarch64" ]; then \
